@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Grand Test Hall Ticket</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #007BFF, #00C6FF);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      text-align: center;
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 600px;
+    }
+    h1 {
+      color:blue;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #007BFF;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    form {
+      text-align: left;
+      display: none;
+      margin-top: 20px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 12px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    #hallTicket {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border: 2px dashed #007BFF;
+      border-radius: 12px;
+      background: #f9f9f9;
+    }
+    #hallTicket h2 {
+      text-align: center;
+      color: #007BFF;
+    }
+    #hallTicket img {
+      max-width: 120px;
+      border-radius: 8px;
+      display: block;
+      margin: 10px auto;
+    }
+    .ticket-field {
+      margin: 6px 0;
+      font-size: 16px;
+    }
+    #downloadBtn {
+      display: none;
+      margin-top: 15px;
+      background: #28a745;
+    }
+    #downloadBtn:hover {
+      background: #1e7e34;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Welcome to Grand Test Aspirants</h1>
+  <button id="registerBtn">Register</button>
+
+  <!-- Registration Form -->
+  <form id="regForm">
+    <label>Full Name:</label>
+    <input type="text" id="name" required>
+
+    <label>Year:</label>
+    <select id="year" required>
+      <option value="">Select Year</option>
+      <option>1st Year</option>
+      <option>2nd Year</option>
+      <option>3rd Year</option>
+    </select>
+
+    <label>Date of Birth:</label>
+    <input type="date" id="dob" required>
+
+    <label>Phone Number:</label>
+    <input type="tel" id="phone" pattern="[0-9]{10}" required>
+
+    <label>College:</label>
+    <input type="text" id="college" required>
+
+    <label>Photo:</label>
+    <input type="file" id="photo" accept="image/*" required>
+
+    <label>Option (Department):</label>
+    <select id="dept" required>
+      <option value="">Select Department</option>
+      <option>B.COM</option>
+      <option>BSC MATHEMATICS</option>
+      <option>BA</option>
+      <option>BSC BOTONY</option>
+    </select>
+
+    <button type="submit">Generate Hall Ticket</button>
+  </form>
+
+  <!-- Hall Ticket Display -->
+  <div id="hallTicket">
+    <h2>🎫 Hall Ticket</h2>
+    <img id="ticketPhoto" src="" alt="Photo">
+    <div class="ticket-field"><b>Hall Ticket No:</b> <span id="ticketNo"></span></div>
+    <div class="ticket-field"><b>Name:</b> <span id="ticketName"></span></div>
+    <div class="ticket-field"><b>Year:</b> <span id="ticketYear"></span></div>
+    <div class="ticket-field"><b>Date of Birth:</b> <span id="ticketDob"></span></div>
+    <div class="ticket-field"><b>Phone:</b> <span id="ticketPhone"></span></div>
+    <div class="ticket-field"><b>College:</b> <span id="ticketCollege"></span></div>
+    <div class="ticket-field"><b>Department:</b> <span id="ticketDept"></span></div>
+  </div>
+
+  <button id="downloadBtn">Download Hall Ticket</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  let usedNumbers = new Set();
+
+  function getUniqueHallTicketNumber() {
+    if (usedNumbers.size >= 200) {
+      alert("All hall ticket numbers are assigned!");
+      return null;
+    }
+    let num;
+    do {
+      num = Math.floor(Math.random() * 200) + 1;
+    } while (usedNumbers.has(num));
+    usedNumbers.add(num);
+    return num;
+  }
+
+  document.getElementById("registerBtn").addEventListener("click", function() {
+    document.getElementById("regForm").style.display = "block";
+    this.style.display = "none";
+  });
+
+  document.getElementById("regForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let year = document.getElementById("year").value;
+    let dob = document.getElementById("dob").value;
+    let phone = document.getElementById("phone").value;
+    let college = document.getElementById("college").value;
+    let dept = document.getElementById("dept").value;
+    let photoFile = document.getElementById("photo").files[0];
+
+    let ticketNo = getUniqueHallTicketNumber();
+    if (!ticketNo) return;
+
+    document.getElementById("ticketNo").innerText = ticketNo;
+    document.getElementById("ticketName").innerText = name;
+    document.getElementById("ticketYear").innerText = year;
+    document.getElementById("ticketDob").innerText = dob;
+    document.getElementById("ticketPhone").innerText = phone;
+    document.getElementById("ticketCollege").innerText = college;
+    document.getElementById("ticketDept").innerText = dept;
+
+    if (photoFile) {
+      let reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById("ticketPhoto").src = e.target.result;
+      }
+      reader.readAsDataURL(photoFile);
+    }
+
+    // Hide form and show hall ticket
+    document.getElementById("regForm").style.display = "none";
+    document.getElementById("hallTicket").style.display = "block";
+    document.getElementById("downloadBtn").style.display = "inline-block";
+  });
+
+  document.getElementById("downloadBtn").addEventListener("click", async function() {
+    const { jsPDF } = window.jspdf;
+    const hallTicket = document.getElementById("hallTicket");
+
+    html2canvas(hallTicket).then(canvas => {
+      const imgData = canvas.toDataURL("image/png");
+      const pdf = new jsPDF();
+      const imgProps = pdf.getImageProperties(imgData);
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+      pdf.addImage(imgData, "PNG", 0, 10, pdfWidth, pdfHeight);
+      pdf.save("Hall_Ticket.pdf");
+    });
+  });
+</script>
+
+</body>
+</html>
