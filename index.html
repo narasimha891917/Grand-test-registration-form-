@@ -221,6 +221,48 @@
     });
   });
 </script>
+  <script type="module">
+  // Import Firebase SDKs
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+  // Your Firebase Config (replace with your details)
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDkO8PxxtPL84-D_zxblT_5pbnq3NNWJ38",
+  authDomain: "grand-test-hall-ticket.firebaseapp.com",
+  projectId: "grand-test-hall-ticket",
+  storageBucket: "grand-test-hall-ticket.firebasestorage.app",
+  messagingSenderId: "829271317106",
+  appId: "1:829271317106:web:606715d80cab15564280eb",
+  measurementId: "G-J3KXCW627N"
+};
+
+  // Init Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // On form submit, save to Firestore
+  document.getElementById("regForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    let userData = {
+      name: document.getElementById("name").value,
+      year: document.getElementById("year").value,
+      dob: document.getElementById("dob").value,
+      phone: document.getElementById("phone").value,
+      college: document.getElementById("college").value,
+      dept: document.getElementById("dept").value,
+      hallTicketNo: document.getElementById("ticketNo").innerText
+    };
+
+    try {
+      await addDoc(collection(db, "halltickets"), userData);
+      console.log("✅ Data Saved in Firestore!");
+    } catch (err) {
+      console.error("❌ Error: ", err);
+    }
+  });
+  </script>
 </body>
 </html>
